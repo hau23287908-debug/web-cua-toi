@@ -1,0 +1,6 @@
+Tài liệu ôn tập Cấu trúc dữ liệu & Giải thuật
+----------------------------------------------
+- Ngăn xếp (Stack): LIFO - vào sau ra trước, ứng dụng duyệt DFS và khử đệ quy.
+- Hàng đợi (Queue): FIFO - vào trước ra trước, ứng dụng duyệt BFS.
+- Cây tìm kiếm nhị phân (BST): Tìm kiếm trung bình O(log n), trường hợp xấu nhất O(n).
+- Bảng băm (Hash Table): Truy cập trung bình O(1) nếu hàm băm phân bố đều.
