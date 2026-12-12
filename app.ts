@@ -1,24 +1,23 @@
-export type AppTab = 'intro' | 'exams' | 'homework' | 'materials' | 'library' | 'notebook' | 'analytics' | 'students';
+export type AppTab = 'intro' | 'exams' | 'library' | 'notebook' | 'analytics' | 'students';
 
 export type ThemeMode = 'light' | 'dark';
 
-export type AuthRole = 'guest' | 'student' | 'teacher' | 'admin';
+export type AuthRole = 'guest' | 'student' | 'admin';
+
 export interface StudentSessionUser {
   id: string;
   username: string;
   fullName: string;
   className?: string;
-  classCodes?: string[];
 }
+
 export interface AdminAuthState {
   isAdmin: boolean;
   role: AuthRole;
   student?: StudentSessionUser | null;
-  classCodes?: string[];
   isConfigured: boolean;
   mode: 'env' | 'claimed' | 'unclaimed';
 }
-
 
 export type DailyEvaluationRating = 'xuat_sac' | 'tot' | 'kha' | 'can_co_gang';
 
@@ -119,8 +118,6 @@ export interface ExamAttempt {
   submittedAt: string;
   gradingStatus?: 'auto_graded' | 'pending_manual' | 'graded';
   details?: QuestionAttemptDetail[];
-  proctorSnapshots?: string[];
-
 }
 
 export type ExamAccessMode = 'accounts' | 'class_code';
@@ -144,15 +141,6 @@ export interface Exam {
   questions: ExamQuestion[];
   attempts: ExamAttempt[];
   attemptCount?: number;
-    strictOneByOne?: boolean;
-  secondsPerQuestion?: number;
-  requireFullscreen?: boolean;
-  requireWebcam?: boolean;
-  openAt?: string;
-  closeAt?: string;
-  targetClassName?: string;
-
-
 }
 
 export interface ExamStartSession {
@@ -293,34 +281,4 @@ export interface NotebookTopic {
   teachingGuide?: NotebookTeachingGuide;
   suggestedExamIds?: string[];
   isBuiltIn: boolean;
-}
-export interface HomeworkAssignment {
-  id: string;
-  title: string;
-  subject: string;
-  targetClassName?: string;
-  description: string;
-  dueDate?: string;
-  createdAt: string;
-}
-
-export interface HomeworkSubmission {
-  id: string;
-  assignmentId: string;
-  assignmentTitle: string;
-  studentAccountId?: string;
-  studentUsername?: string;
-  studentName: string;
-  studentClassName: string;
-  note: string;
-  files: Array<{
-    id: string;
-    fileName: string;
-    mimeType: string;
-    sizeBytes?: number;
-  }>;
-  score?: string;
-  feedback?: string;
-  submittedAt: string;
-  gradedAt?: string;
 }
